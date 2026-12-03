@@ -1,1451 +1,1499 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portofolio pribadi Hafidh - Pelajar RPL dan Web Developer.">
-    <meta name="theme-color" content="#09090b">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portofolio pribadi Hafidh - Pelajar RPL dan Web Developer."
+    />
+    <meta name="theme-color" content="#09090b" />
     <title>Hafidh | Personal Portfolio</title>
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
-        :root {
-            --bg: #09090b;
-            --surface: #111114;
-            --surface-light: #19191e;
-            --text: #f4f4f5;
-            --muted: #a1a1aa;
-            --accent: #a78bfa;
-            --accent-light: #c4b5fd;
-            --border: rgba(255,255,255,0.09);
-            --radius: 16px;
+      :root {
+        --bg: #09090b;
+        --surface: #111114;
+        --surface-light: #19191e;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #a78bfa;
+        --accent-light: #c4b5fd;
+        --border: rgba(255, 255, 255, 0.09);
+        --radius: 16px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 85px;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1100px, 90%);
+        margin: auto;
+      }
+
+      /* NAVBAR */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(9, 9, 11, 0.85);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav {
+        height: 75px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+        color: var(--muted);
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-contact {
+        padding: 10px 18px;
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        color: var(--accent) !important;
+      }
+
+      .nav-contact:hover {
+        background: var(--accent);
+        color: #09090b !important;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 26px;
+        cursor: pointer;
+      }
+
+      /* GENERAL SECTION */
+      section {
+        padding: 110px 0;
+      }
+
+      .section-label {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(30px, 5vw, 42px);
+        letter-spacing: -1.5px;
+        margin-bottom: 15px;
+      }
+
+      .section-description {
+        color: var(--muted);
+        max-width: 550px;
+        margin-bottom: 45px;
+      }
+
+      /* HERO */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding-top: 130px;
+        overflow: hidden;
+      }
+
+      /* FOTO HAFIDH */
+      #hero::after {
+        content: "";
+        position: absolute;
+        right: 2%;
+        bottom: 0;
+        width: 36%;
+        height: 78%;
+        background: url("hafidh.png") center bottom / contain no-repeat;
+        opacity: 50;
+        z-index: 1;
+        pointer-events: none;
+
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          black 75%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      }
+      @media (max-width: 768px) {
+        #hero::after {
+          opacity: 1;
+          width: 75%;
+          right: -10%;
+        }
+      }
+
+      .hero-glow {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: var(--accent);
+        opacity: 0.12;
+        filter: blur(140px);
+        border-radius: 50%;
+        right: -100px;
+        top: 20%;
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+      }
+
+      .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 14px;
+        background: rgba(167, 139, 250, 0.08);
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        border-radius: 50px;
+        color: var(--accent-light);
+        font-size: 13px;
+        margin-bottom: 28px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4ade80;
+        box-shadow: 0 0 10px #4ade80;
+      }
+
+      .hero-content h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(45px, 8vw, 82px);
+        line-height: 1.12;
+        letter-spacing: -4px;
+        margin-bottom: 20px;
+      }
+
+      .hero-content h1 span {
+        color: var(--accent);
+      }
+
+      .hero-description {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 600px;
+        margin-bottom: 35px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 23px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #09090b;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-light);
+        transform: translateY(-3px);
+      }
+
+      .btn-outline {
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-3px);
+      }
+
+      .hero-bottom {
+        margin-top: 85px;
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .hero-stat strong {
+        display: block;
+        font-size: 25px;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .hero-stat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ABOUT */
+      #about {
+        background: var(--surface);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .about-card {
+        width: 100%;
+        max-width: 280px;
+        min-height: 250px;
+        margin: 0 auto;
+        background: linear-gradient(145deg, #252033, #141419);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+        box-sizing: border-box;
+      }
+      .about-icon {
+        font-size: 75px;
+        margin-bottom: 15px;
+      }
+
+      .about-card h3 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 23px;
+      }
+
+      .about-card p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .about-text p {
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .about-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .info-item {
+        padding: 15px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+      }
+
+      .info-item span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .info-item strong {
+        font-size: 14px;
+      }
+
+      /* SKILLS */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+
+      .skill-card {
+        padding: 25px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition: 0.3s;
+      }
+
+      .skill-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-5px);
+        background: var(--surface-light);
+      }
+
+      .skill-icon {
+        font-size: 30px;
+        margin-bottom: 15px;
+      }
+
+      .skill-card h3 {
+        font-size: 15px;
+        margin-bottom: 5px;
+      }
+
+      .skill-card p {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* PROJECTS */
+      #projects {
+        background: var(--surface);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .project-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: 0.35s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-7px);
+        border-color: var(--accent);
+      }
+
+      .project-preview {
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #111114;
+        overflow: hidden;
+      }
+
+      .project-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+
+      .project-preview img.contain {
+        object-fit: contain;
+        padding: 10px;
+      }
+      .project-preview span {
+        font-size: 65px;
+        transition: 0.4s;
+      }
+
+      .project-card:hover .project-preview span {
+        transform: scale(1.15) rotate(-5deg);
+      }
+
+      .project-content {
+        padding: 25px;
+      }
+
+      .project-content h3 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 21px;
+        margin-bottom: 10px;
+      }
+
+      .project-content p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+
+      .tech-stack {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      .tech-stack span {
+        background: rgba(167, 139, 250, 0.1);
+        color: var(--accent-light);
+        padding: 5px 10px;
+        font-size: 11px;
+        border-radius: 5px;
+      }
+
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .project-link:hover {
+        color: var(--accent-light);
+      }
+
+      /* CONTACT */
+      .contact-box {
+        background: linear-gradient(135deg, #201a33, #111114);
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        border-radius: 20px;
+        padding: 65px 30px;
+        text-align: center;
+      }
+
+      .contact-box h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(30px, 5vw, 45px);
+        margin-bottom: 15px;
+      }
+
+      .contact-box p {
+        color: var(--muted);
+        max-width: 500px;
+        margin: 0 auto 28px;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .social-links a {
+        padding: 9px 17px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        transition: 0.3s;
+      }
+
+      .social-links a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* FOOTER */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 25px 0;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      footer p {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* SCROLL ANIMATION */
+      .reveal {
+        opacity: 0;
+        transform: translateY(25px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: block;
+          margin-left: auto;
+          transition:
+            transform 0.3s ease,
+            background 0.3s ease;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 85px;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-        }
-
-        .container {
-            width: min(1100px, 90%);
-            margin: auto;
-        }
-
-        /* NAVBAR */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(9,9,11,0.85);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            height: 75px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: var(--accent);
+        .menu-toggle:active {
+          transform: scale(0.85);
         }
 
         .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-            list-style: none;
+          position: absolute;
+          top: 75px;
+          left: 0;
+          width: 100%;
+          padding: 25px 5%;
+          background: var(--surface);
+          border-bottom: 1px solid var(--border);
+          display: none;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
         }
 
-        .nav-links a {
-            font-size: 14px;
-            color: var(--muted);
-            transition: .3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .nav-contact {
-            padding: 10px 18px;
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-            color: var(--accent) !important;
-        }
-
-        .nav-contact:hover {
-            background: var(--accent);
-            color: #09090b !important;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text);
-            font-size: 26px;
-            cursor: pointer;
-        }
-
-        /* GENERAL SECTION */
-        section {
-            padding: 110px 0;
-        }
-
-        .section-label {
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .section-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(30px, 5vw, 42px);
-            letter-spacing: -1.5px;
-            margin-bottom: 15px;
-        }
-
-        .section-description {
-            color: var(--muted);
-            max-width: 550px;
-            margin-bottom: 45px;
-        }
-
-        /* HERO */
-#hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    padding-top: 130px;
-    overflow: hidden;
-}
-
-/* FOTO HAFIDH */
-#hero::after {
-    content: "";
-    position: absolute;
-    right: 2%;
-    bottom: 0;
-    width: 36%;
-    height: 78%;
-    background: url("hafidh.png") center bottom / contain no-repeat;
-    opacity: 50;
-    z-index: 1;
-    pointer-events: none;
-
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        black 75%,
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        to bottom,
-        black 75%,
-        transparent 100%
-    );
-}
-@media (max-width: 768px) {
-    #hero::after {
-        opacity: 1;
-        width: 75%;
-        right: -10%;
-    }
-}
-
-        .hero-glow {
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: var(--accent);
-            opacity: .12;
-            filter: blur(140px);
-            border-radius: 50%;
-            right: -100px;
-            top: 20%;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-        }
-
-        .availability {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 7px 14px;
-            background: rgba(167,139,250,.08);
-            border: 1px solid rgba(167,139,250,.2);
-            border-radius: 50px;
-            color: var(--accent-light);
-            font-size: 13px;
-            margin-bottom: 28px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #4ade80;
-            box-shadow: 0 0 10px #4ade80;
-        }
-
-        .hero-content h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(45px, 8vw, 82px);
-            line-height: 1.12;
-            letter-spacing: -4px;
-            margin-bottom: 20px;
-        }
-
-        .hero-content h1 span {
-            color: var(--accent);
-        }
-
-        .hero-description {
-            font-size: 17px;
-            color: var(--muted);
-            max-width: 600px;
-            margin-bottom: 35px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 13px 23px;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 700;
-            transition: .3s;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #09090b;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-light);
-            transform: translateY(-3px);
-        }
-
-        .btn-outline {
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-3px);
-        }
-
-        .hero-bottom {
-            margin-top: 85px;
-            display: flex;
-            gap: 40px;
-            flex-wrap: wrap;
-        }
-
-        .hero-stat strong {
-            display: block;
-            font-size: 25px;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .hero-stat span {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* ABOUT */
-        #about {
-            background: var(--surface);
+        .nav-links.active {
+          display: flex;
         }
 
         .about-grid {
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr;
-            gap: 40px;
-            align-items: center;
+          grid-template-columns: 1fr;
+          gap: 35px;
         }
 
-        .about-card {
-    width: 100%;
-    max-width: 280px;
-    min-height: 250px;
-    margin: 0 auto;
-    background: linear-gradient(145deg, #252033, #141419);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 25px;
-    box-sizing: border-box;
-}
-        .about-icon {
-            font-size: 75px;
-            margin-bottom: 15px;
-        }
-
-        .about-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 23px;
-        }
-
-        .about-card p {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .about-text p {
-            color: var(--muted);
-            margin-bottom: 18px;
-        }
-
-        .about-info {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 25px;
-        }
-
-        .info-item {
-            padding: 15px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--bg);
-        }
-
-        .info-item span {
-            display: block;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .info-item strong {
-            font-size: 14px;
-        }
-
-        /* SKILLS */
         .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-        }
-
-        .skill-card {
-            padding: 25px 20px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            transition: .3s;
-        }
-
-        .skill-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-5px);
-            background: var(--surface-light);
-        }
-
-        .skill-icon {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .skill-card h3 {
-            font-size: 15px;
-            margin-bottom: 5px;
-        }
-
-        .skill-card p {
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        /* PROJECTS */
-        #projects {
-            background: var(--surface);
+          grid-template-columns: repeat(2, 1fr);
         }
 
         .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+          grid-template-columns: 1fr;
         }
 
-        .project-card {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: .35s;
+        .hero-content h1 {
+          letter-spacing: -2px;
         }
 
-        .project-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--accent);
+        .hero-bottom {
+          margin-top: 55px;
+          gap: 25px;
         }
 
-       .project-preview {
-    height: 220px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #111114;
-    overflow: hidden;
-}
+        section {
+          padding: 80px 0;
+        }
+      }
 
-.project-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-}
-
-.project-preview img.contain {
-    object-fit: contain;
-    padding: 10px;
-}
-        .project-preview span {
-            font-size: 65px;
-            transition: .4s;
+      @media (max-width: 420px) {
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
         }
 
-        .project-card:hover .project-preview span {
-            transform: scale(1.15) rotate(-5deg);
+        .skill-card {
+          padding: 18px 13px;
         }
 
-        .project-content {
-            padding: 25px;
+        .about-info {
+          grid-template-columns: 1fr;
         }
 
-        .project-content h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 21px;
-            margin-bottom: 10px;
+        .hero-description {
+          font-size: 15px;
         }
 
-        .project-content p {
-            color: var(--muted);
-            font-size: 13px;
-            margin-bottom: 18px;
-        }
-
-        .tech-stack {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .tech-stack span {
-            background: rgba(167,139,250,.1);
-            color: var(--accent-light);
-            padding: 5px 10px;
-            font-size: 11px;
-            border-radius: 5px;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .project-link:hover {
-            color: var(--accent-light);
-        }
-
-        /* CONTACT */
         .contact-box {
-            background: linear-gradient(135deg, #201a33, #111114);
-            border: 1px solid rgba(167,139,250,.2);
-            border-radius: 20px;
-            padding: 65px 30px;
-            text-align: center;
+          padding: 45px 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
         }
 
-        .contact-box h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(30px, 5vw, 45px);
-            margin-bottom: 15px;
-        }
-
-        .contact-box p {
-            color: var(--muted);
-            max-width: 500px;
-            margin: 0 auto 28px;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .social-links a {
-            padding: 9px 17px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--muted);
-            font-size: 13px;
-            transition: .3s;
-        }
-
-        .social-links a:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        /* FOOTER */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 25px 0;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        footer p {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* SCROLL ANIMATION */
         .reveal {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity .7s ease, transform .7s ease;
+          opacity: 1;
+          transform: none;
         }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-           .menu-toggle {
-    display: block;
-    margin-left: auto;
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.menu-toggle:active {
-    transform: scale(0.85);
-}
-
-            .nav-links {
-                position: absolute;
-                top: 75px;
-                left: 0;
-                width: 100%;
-                padding: 25px 5%;
-                background: var(--surface);
-                border-bottom: 1px solid var(--border);
-                display: none;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 20px;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-content h1 {
-                letter-spacing: -2px;
-            }
-
-            .hero-bottom {
-                margin-top: 55px;
-                gap: 25px;
-            }
-
-            section {
-                padding: 80px 0;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .skills-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-            }
-
-            .skill-card {
-                padding: 18px 13px;
-            }
-
-            .about-info {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-description {
-                font-size: 15px;
-            }
-
-            .contact-box {
-                padding: 45px 20px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
+      }
       /* PURPLE SHOOTING STARS */
-#rainCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.78;
-}
+      #rainCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0.78;
+      }
 
-/* Foto harus berada di atas meteor */
-#hero::after {
-    z-index: 4;
-    pointer-events: none;
-}
+      /* Foto harus berada di atas meteor */
+      #hero::after {
+        z-index: 4;
+        pointer-events: none;
+      }
 
-.hero-content {
-    position: relative;
-    z-index: 5;
-}
+      .hero-content {
+        position: relative;
+        z-index: 5;
+      }
 
-/* Pastikan bagian lain tetap di atas canvas */
-header,
-main,
-footer {
-    position: relative;
-}
+      /* Pastikan bagian lain tetap di atas canvas */
+      header,
+      main,
+      footer {
+        position: relative;
+      }
 
-header {
-    z-index: 10;
-}
+      header {
+        z-index: 10;
+      }
 
-.about-photo {
-    display: block;
-    width: 110px;
-    height: 110px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 50%;
-    border: 3px solid var(--accent);
-    margin: 0 auto 15px;
-}
+      .about-photo {
+        display: block;
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        border: 3px solid var(--accent);
+        margin: 0 auto 15px;
+      }
 
-/* Tampilan mobile */
-@media (max-width: 768px) {
-    .nav-links {
-    position: absolute;
-    top: 75px;
-    left: 0;
-    width: 100%;
-    padding: 25px 5%;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+      /* Tampilan mobile */
+      @media (max-width: 768px) {
+        .nav-links {
+          position: absolute;
+          top: 75px;
+          left: 0;
+          width: 100%;
+          padding: 25px 5%;
+          background: var(--surface);
+          border-bottom: 1px solid var(--border);
 
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
 
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-15px);
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translateY(-15px);
 
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        visibility 0s linear 0.3s;
-}
+          transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0s linear 0.3s;
+        }
 
-.nav-links.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
+        .nav-links.active {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: translateY(0);
 
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        visibility 0s;
-}
-}
+          transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0s;
+        }
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <canvas id="rainCanvas"></canvas>
 
     <!-- NAVBAR -->
     <header>
-        <nav class="container">
-            <!-- GANTI: Nama/logo -->
-            <a href="#hero" class="logo">Hafidh<span>.</span></a>
+      <nav class="container">
+        <!-- GANTI: Nama/logo -->
+        <a href="#hero" class="logo">Hafidh<span>.</span></a>
 
-            <button class="menu-toggle"
-                    id="menuToggle"
-                    aria-label="Buka menu navigasi"
-                    aria-expanded="false"
-                    aria-controls="navLinks">
-                ☰
-            </button>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          ☰
+        </button>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact" class="nav-contact">Contact</a></li>
-            </ul>
-        </nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact" class="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main>
+      <!-- HERO -->
+      <section id="hero">
+        <div class="hero-glow"></div>
 
-        <!-- HERO -->
-        <section id="hero">
-            <div class="hero-glow"></div>
+        <div class="container hero-content reveal">
+          <div class="availability">
+            <span class="status-dot"></span>
+            Open to learning & opportunities
+          </div>
 
-            <div class="container hero-content reveal">
+          <!-- GANTI: Nama dan profesi -->
+          <h1>
+            Hi, I'm <span>Hafidh.</span><br />
+            A Web Developer.
+          </h1>
 
-                <div class="availability">
-                    <span class="status-dot"></span>
-                    Open to learning & opportunities
-                </div>
+          <!-- GANTI: Tagline -->
+          <p class="hero-description">
+            Seorang pelajar Rekayasa Perangkat Lunak yang tertarik dengan
+            pengembangan website, teknologi, dan menciptakan solusi digital yang
+            bermanfaat.
+          </p>
 
-                <!-- GANTI: Nama dan profesi -->
-                <h1>Hi, I'm <span>Hafidh.</span><br>
-                    A Web Developer.</h1>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary"> Explore My Work ↗ </a>
 
-                <!-- GANTI: Tagline -->
-                <p class="hero-description">
-                    Seorang pelajar Rekayasa Perangkat Lunak yang tertarik
-                    dengan pengembangan website, teknologi, dan menciptakan
-                    solusi digital yang bermanfaat.
+            <a href="#contact" class="btn btn-outline"> Contact Me </a>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="hero-stat">
+              <strong>03+</strong>
+              <span>Sample Projects</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>05+</strong>
+              <span>Technologies</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Learning Mindset</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="container about-grid">
+          <div class="about-card reveal">
+            <img class="about-photo" src="hafidh.png" alt="Foto Hafidh" />
+            <h3>Hafidh</h3>
+            <p>Student | RPL Enthusiast</p>
+          </div>
+
+          <div class="about-text reveal">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">A little bit about me.</h2>
+
+            <!-- GANTI: Deskripsi diri -->
+            <p>
+              Halo! Saya Hafidh, seorang pelajar jurusan Rekayasa Perangkat
+              Lunak (RPL) yang memiliki ketertarikan dalam dunia teknologi dan
+              pemrograman.
+            </p>
+
+            <p>
+              Saya senang mempelajari hal baru, membangun website, serta
+              mengembangkan kemampuan dalam bidang web development. Saya percaya
+              bahwa setiap proyek merupakan kesempatan untuk berkembang.
+            </p>
+
+            <div class="about-info">
+              <div class="info-item">
+                <span>Name</span>
+                <strong>Hafidh</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Education</span>
+                <strong>Software Engineering</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Location</span>
+                <strong>Indonesia</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Focus</span>
+                <strong>Web Development</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-label">My Expertise</div>
+            <h2 class="section-title">Skills & Technologies.</h2>
+            <p class="section-description">
+              Beberapa teknologi yang saya pelajari dan gunakan dalam
+              pengembangan proyek.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                  alt="Logo HTML5"
+                />
+              </div>
+              <h3>HTML5</h3>
+              <p>Web Structure</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                  alt="Logo CSS3"
+                />
+              </div>
+              <h3>CSS3</h3>
+              <p>Web Styling</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                  alt="Logo JavaScript"
+                />
+              </div>
+              <h3>JavaScript</h3>
+              <p>Interactive Website</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
+                  alt="Logo PHP"
+                />
+              </div>
+              <h3>PHP</h3>
+              <p>Backend Development</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                  alt="Logo MySQL"
+                />
+              </div>
+              <h3>MySQL</h3>
+              <p>Database Management</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+                  alt="Logo Bootstrap"
+                />
+              </div>
+              <h3>Bootstrap</h3>
+              <p>Responsive UI</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg"
+                  alt="Logo Laravel"
+                />
+              </div>
+              <h3>Laravel</h3>
+              <p>Web Framework</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
+                  alt="Logo Figma"
+                />
+              </div>
+              <h3>UI/UX</h3>
+              <p>Interface Design</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Featured Projects.</h2>
+            <p class="section-description">
+              Beberapa contoh proyek yang dapat ditampilkan dalam portofolio
+              pribadi.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <!-- GANTI: Project 1 -->
+            <article class="project-card reveal">
+              <div class="project-preview">
+                <img
+                  src="Student management.png"
+                  alt="Preview Student Management System"
+                />
+              </div>
+
+              <div class="project-content">
+                <h3>Student Management System</h3>
+
+                <p>
+                  Website pengelolaan data siswa dengan fitur tambah, edit,
+                  hapus, dan pencarian data.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        Explore My Work ↗
-                    </a>
-
-                    <a href="#contact" class="btn btn-outline">
-                        Contact Me
-                    </a>
+                <div class="tech-stack">
+                  <span>PHP</span>
+                  <span>MySQL</span>
+                  <span>Laravel</span>
                 </div>
 
-                <div class="hero-bottom">
-                    <div class="hero-stat">
-                        <strong>03+</strong>
-                        <span>Sample Projects</span>
-                    </div>
+                <!-- GANTI: Link project -->
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  View Project ↗
+                </a>
+              </div>
+            </article>
 
-                    <div class="hero-stat">
-                        <strong>05+</strong>
-                        <span>Technologies</span>
-                    </div>
+            <!-- GANTI: Project 2 -->
+            <article class="project-card reveal">
+              <div class="project-preview">
+                <img src="laundry.png" alt="Preview Laundry Management" />
+              </div>
 
-                    <div class="hero-stat">
-                        <strong>100%</strong>
-                        <span>Learning Mindset</span>
-                    </div>
+              <div class="project-content">
+                <h3>Laundry Management</h3>
+
+                <p>
+                  Sistem informasi laundry untuk mengelola pelanggan, transaksi,
+                  layanan, dan laporan.
+                </p>
+
+                <div class="tech-stack">
+                  <span>Html</span>
+                  <span>MySQL</span>
+                  <span>PHP</span>
                 </div>
 
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  View Project ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- GANTI: Project 3 -->
+            <article class="project-card reveal">
+              <div class="project-preview">
+                <img
+                  class="contain"
+                  src="weather.png"
+                  alt="Preview Weather Dashboard"
+                />
+              </div>
+
+              <div class="project-content">
+                <h3>Weather Dashboard</h3>
+
+                <p>
+                  Dashboard informasi cuaca dengan tampilan sederhana dan mudah
+                  dipahami pengguna.
+                </p>
+
+                <div class="tech-stack">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                  <span>Figcraft</span>
+                </div>
+
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  View Project ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- GANTI: Project 4 -->
+            <article class="project-card reveal">
+              <div class="project-preview">
+                <img src="porto.png" alt="Preview Personal Portfolio" />
+              </div>
+
+              <div class="project-content">
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                  Website portofolio pribadi untuk memperkenalkan profil,
+                  keahlian, dan hasil karya.
+                </p>
+
+                <div class="tech-stack">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+
+                <a href="#hero" class="project-link"> View Project ↗ </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container">
+          <div class="contact-box reveal">
+            <div class="section-label">Get In Touch</div>
+
+            <h2>Let's work together.</h2>
+
+            <p>
+              Punya ide, proyek, atau ingin berdiskusi mengenai teknologi?
+              Jangan ragu untuk menghubungi saya!
+            </p>
+
+            <!-- GANTI: Email -->
+            <a href="mailto:emailkamu@example.com" class="btn btn-primary">
+              Send Me an Email ↗
+            </a>
+
+            <div class="social-links">
+              <!-- GANTI: Link media sosial -->
+              <a
+                href="https://github.com/hafidhrosyid969-ctrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://wa.link/16cr32"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Whatsapp ↗
+              </a>
+
+              <a
+                href="https://instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram ↗
+              </a>
             </div>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about">
-            <div class="container about-grid">
-
-                <div class="about-card reveal">
-                    <img class="about-photo" src="hafidh.png" alt="Foto Hafidh">
-                    <h3>Hafidh</h3>
-                    <p>Student | RPL Enthusiast</p>
-                </div>
-
-                <div class="about-text reveal">
-                    <div class="section-label">About Me</div>
-                    <h2 class="section-title">A little bit about me.</h2>
-
-                    <!-- GANTI: Deskripsi diri -->
-                    <p>
-                        Halo! Saya Hafidh, seorang pelajar jurusan
-                        Rekayasa Perangkat Lunak (RPL) yang memiliki
-                        ketertarikan dalam dunia teknologi dan pemrograman.
-                    </p>
-
-                    <p>
-                        Saya senang mempelajari hal baru, membangun
-                        website, serta mengembangkan kemampuan dalam
-                        bidang web development. Saya percaya bahwa
-                        setiap proyek merupakan kesempatan untuk berkembang.
-                    </p>
-
-                    <div class="about-info">
-                        <div class="info-item">
-                            <span>Name</span>
-                            <strong>Hafidh</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>Education</span>
-                            <strong>Software Engineering</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>Location</span>
-                            <strong>Indonesia</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>Focus</span>
-                            <strong>Web Development</strong>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SKILLS -->
-        <section id="skills">
-            <div class="container">
-
-                <div class="reveal">
-                    <div class="section-label">My Expertise</div>
-                    <h2 class="section-title">Skills & Technologies.</h2>
-                    <p class="section-description">
-                        Beberapa teknologi yang saya pelajari dan gunakan
-                        dalam pengembangan proyek.
-                    </p>
-                </div>
-
-                <div class="skills-grid">
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="Logo HTML5"></div>
-                        <h3>HTML5</h3>
-                        <p>Web Structure</p>
-                    </div>
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="Logo CSS3"></div>
-                        <h3>CSS3</h3>
-                        <p>Web Styling</p>
-                    </div>
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="Logo JavaScript"></div>
-                        <h3>JavaScript</h3>
-                        <p>Interactive Website</p>
-                    </div>
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="Logo PHP"></div>
-                        <h3>PHP</h3>
-                        <p>Backend Development</p>
-                    </div>
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="Logo MySQL"></div>
-                        <h3>MySQL</h3>
-                        <p>Database Management</p>
-                    </div>
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Logo Bootstrap"></div>
-                        <h3>Bootstrap</h3>
-                        <p>Responsive UI</p>
-                    </div>
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Logo Laravel"></div>
-                        <h3>Laravel</h3>
-                        <p>Web Framework</p>
-                    </div>
-
-                    <div class="skill-card reveal">
-                        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Logo Figma"></div>
-                        <h3>UI/UX</h3>
-                        <p>Interface Design</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section id="projects">
-            <div class="container">
-
-                <div class="reveal">
-                    <div class="section-label">Portfolio</div>
-                    <h2 class="section-title">Featured Projects.</h2>
-                    <p class="section-description">
-                        Beberapa contoh proyek yang dapat ditampilkan
-                        dalam portofolio pribadi.
-                    </p>
-                </div>
-
-                <div class="projects-grid">
-
-                    <!-- GANTI: Project 1 -->
-                    <article class="project-card reveal">
-                        <div class="project-preview">
-                            <img src="Student management.png" alt="Preview Student Management System">
-                        </div>
-
-                        <div class="project-content">
-                            <h3>Student Management System</h3>
-
-                            <p>
-                                Website pengelolaan data siswa dengan fitur
-                                tambah, edit, hapus, dan pencarian data.
-                            </p>
-
-                            <div class="tech-stack">
-                                <span>PHP</span>
-                                <span>MySQL</span>
-                                <span>Laravel</span>
-                            </div>
-
-                            <!-- GANTI: Link project -->
-                            <a href="https://github.com/"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="project-link">
-                                View Project ↗
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- GANTI: Project 2 -->
-                    <article class="project-card reveal">
-                        <div class="project-preview">
-                            <img src="laundry.png" alt="Preview Laundry Management">
-                        </div>
-
-                        <div class="project-content">
-                            <h3>Laundry Management</h3>
-
-                            <p>
-                                Sistem informasi laundry untuk mengelola
-                                pelanggan, transaksi, layanan, dan laporan.
-                            </p>
-
-                            <div class="tech-stack">
-                                <span>Html</span>
-                                <span>MySQL</span>
-                                <span>PHP</span>
-                            </div>
-
-                            <a href="https://github.com/"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="project-link">
-                                View Project ↗
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- GANTI: Project 3 -->
-                    <article class="project-card reveal">
-                       <div class="project-preview">
-    <img class="contain"
-         src="weather.png"
-         alt="Preview Weather Dashboard">
-</div>
-
-                        <div class="project-content">
-                            <h3>Weather Dashboard</h3>
-
-                            <p>
-                                Dashboard informasi cuaca dengan tampilan
-                                sederhana dan mudah dipahami pengguna.
-                            </p>
-
-                            <div class="tech-stack">
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                                <span>Figcraft</span>
-                            </div>
-
-                            <a href="https://github.com/"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="project-link">
-                                View Project ↗
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- GANTI: Project 4 -->
-                    <article class="project-card reveal">
-                        <div class="project-preview">
-                            <img src="porto.png" alt="Preview Personal Portfolio">
-                        </div>
-
-                        <div class="project-content">
-                            <h3>Personal Portfolio</h3>
-
-                            <p>
-                                Website portofolio pribadi untuk
-                                memperkenalkan profil, keahlian, dan
-                                hasil karya.
-                            </p>
-
-                            <div class="tech-stack">
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                            </div>
-
-                            <a href="#hero" class="project-link">
-                                View Project ↗
-                            </a>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact">
-            <div class="container">
-
-                <div class="contact-box reveal">
-                    <div class="section-label">Get In Touch</div>
-
-                    <h2>Let's work together.</h2>
-
-                    <p>
-                        Punya ide, proyek, atau ingin berdiskusi
-                        mengenai teknologi? Jangan ragu untuk menghubungi saya!
-                    </p>
-
-                    <!-- GANTI: Email -->
-                    <a href="mailto:emailkamu@example.com"
-                       class="btn btn-primary">
-                        Send Me an Email ↗
-                    </a>
-
-                    <div class="social-links">
-
-                        <!-- GANTI: Link media sosial -->
-                        <a href="https://github.com/hafidhrosyid969-ctrl"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            GitHub ↗
-                        </a>
-
-                        <a href="https://wa.link/16cr32"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            Whatsapp ↗
-                        </a>
-
-                        <a href="https://instagram.com/"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            Instagram ↗
-                        </a>
-
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER -->
     <footer>
-        <div class="container footer-content">
+      <div class="container footer-content">
+        <a href="#hero" class="logo">Hafidh<span>.</span></a>
 
-            <a href="#hero" class="logo">Hafidh<span>.</span></a>
+        <p>© <span id="year"></span> Hafidh. Designed & Built with care.</p>
 
-            <p>
-                © <span id="year"></span> Hafidh.
-                Designed & Built with care.
-            </p>
-
-            <p>Made with HTML, CSS & JavaScript.</p>
-
-        </div>
+        <p>Made with HTML, CSS & JavaScript.</p>
+      </div>
     </footer>
 
     <script>
-        // MOBILE NAVIGATION
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
+      // MOBILE NAVIGATION
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
 
-        menuToggle.addEventListener('click', () => {
-            const isOpen = navLinks.classList.toggle('active');
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
 
-            menuToggle.setAttribute('aria-expanded', isOpen);
-            menuToggle.setAttribute(
-                'aria-label',
-                isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'
-            );
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Tutup menu navigasi" : "Buka menu navigasi",
+        );
 
-            menuToggle.textContent = isOpen ? '✕' : '☰';
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+
+      // CLOSE MENU WHEN LINK IS CLICKED
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+          menuToggle.textContent = "☰";
         });
+      });
 
-        // CLOSE MENU WHEN LINK IS CLICKED
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                menuToggle.setAttribute('aria-expanded', 'false');
-                menuToggle.setAttribute(
-                    'aria-label',
-                    'Buka menu navigasi'
-                );
-                menuToggle.textContent = '☰';
-            });
-        });
+      // SCROLL REVEAL ANIMATION
+      const revealElements = document.querySelectorAll(".reveal");
 
-        // SCROLL REVEAL ANIMATION
-        const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+        },
+      );
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.12
-        });
+      revealElements.forEach((element) => {
+        observer.observe(element);
+      });
 
-        revealElements.forEach(element => {
-            observer.observe(element);
-        });
+      // AUTOMATIC COPYRIGHT YEAR
+      document.getElementById("year").textContent = new Date().getFullYear();
 
-        // AUTOMATIC COPYRIGHT YEAR
-        document.getElementById('year').textContent =
-            new Date().getFullYear();
+      // PURPLE METEOR SHOWER
 
-// PURPLE METEOR SHOWER
+      // PURPLE METEOR SHOWER
 
-// PURPLE METEOR SHOWER
+      // PURPLE METEOR SHOWER
+      const canvas = document.getElementById("rainCanvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
 
-// PURPLE METEOR SHOWER
-const canvas = document.getElementById("rainCanvas");
-const ctx = canvas.getContext("2d", { alpha: true });
+      const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
-const isMobile = window.matchMedia("(max-width: 768px)").matches;
+      let width = 0;
+      let height = 0;
+      let meteors = [];
+      let animationId = null;
+      let lastFrameTime = 0;
+      let scrollTimer = null;
+      let isPageVisible = !document.hidden;
 
-let width = 0;
-let height = 0;
-let meteors = [];
-let animationId = null;
-let lastFrameTime = 0;
-let scrollTimer = null;
-let isPageVisible = !document.hidden;
+      const random = (min, max) => Math.random() * (max - min) + min;
 
-const random = (min, max) => Math.random() * (max - min) + min;
+      function createMeteor(direction = "diagonal", randomPosition = true) {
+        const fromLowerLeft = direction === "lowerLeft";
 
-function createMeteor(direction = "diagonal", randomPosition = true) {
-    const fromLowerLeft = direction === "lowerLeft";
+        const speed = isMobile ? random(1.0, 1.8) : random(1.5, 3.0);
+        const angle = fromLowerLeft ? random(-0.78, -0.58) : random(0.62, 0.82);
 
-    const speed = isMobile ? random(1.0, 1.8) : random(1.5, 3.0);
-    const angle = fromLowerLeft
-        ? random(-0.78, -0.58)
-        : random(0.62, 0.82);
+        const meteor = {
+          direction,
+          x: 0,
+          y: 0,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          length: isMobile ? random(28, 48) : random(55, 95),
+          size: isMobile ? random(0.65, 1.05) : random(0.8, 1.35),
+          opacity: random(0.35, 0.75),
+          twinkle: random(0.75, 1.15),
+        };
 
-    const meteor = {
-        direction,
-        x: 0,
-        y: 0,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        length: isMobile ? random(28, 48) : random(55, 95),
-        size: isMobile ? random(0.65, 1.05) : random(0.8, 1.35),
-        opacity: random(0.35, 0.75),
-        twinkle: random(0.75, 1.15)
-    };
-
-    if (randomPosition) {
-        if (fromLowerLeft) {
+        if (randomPosition) {
+          if (fromLowerLeft) {
             // Jalur khusus dari kiri bawah menuju kanan atas.
             meteor.x = random(-width * 0.15, width * 0.28);
             meteor.y = random(height * 0.68, height + 40);
-        } else {
+          } else {
             // Sebaran utama dari kiri atas ke kanan bawah.
             meteor.x = random(-40, width + 40);
             meteor.y = random(-height * 0.25, height * 0.8);
+          }
+        } else {
+          resetMeteor(meteor, true);
         }
-    } else {
-        resetMeteor(meteor, true);
-    }
 
-    return meteor;
-}
+        return meteor;
+      }
 
-function resetMeteor(meteor, initial = false) {
-    if (meteor.direction === "lowerLeft") {
-        meteor.x = random(-width * 0.35, -30);
-        meteor.y = random(height * 0.68, height + 60);
-    } else {
-        // Muncul kembali dari sisi atas atau kiri agar gerakannya alami.
-        if (Math.random() < 0.55) {
+      function resetMeteor(meteor, initial = false) {
+        if (meteor.direction === "lowerLeft") {
+          meteor.x = random(-width * 0.35, -30);
+          meteor.y = random(height * 0.68, height + 60);
+        } else {
+          // Muncul kembali dari sisi atas atau kiri agar gerakannya alami.
+          if (Math.random() < 0.55) {
             meteor.x = random(-width * 0.15, width * 0.9);
             meteor.y = random(-height * 0.35, -30);
-        } else {
+          } else {
             meteor.x = random(-width * 0.35, -30);
             meteor.y = random(-height * 0.1, height * 0.65);
+          }
         }
-    }
 
-    if (initial) {
-        meteor.x += random(0, width * 0.9);
-        meteor.y += random(0, height * 0.65);
-    }
-}
-
-function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
-
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    meteors = [];
-
-    // Jumlah meteor dibatasi supaya animasi tetap ringan.
-    const mainCount = isMobile ? 9 : 28;
-    const lowerLeftCount = isMobile ? 3 : 8;
-
-    for (let i = 0; i < mainCount; i++) {
-        meteors.push(createMeteor("diagonal"));
-    }
-
-    for (let i = 0; i < lowerLeftCount; i++) {
-        meteors.push(createMeteor("lowerLeft"));
-    }
-}
-
-function drawMeteor(meteor) {
-    const tailX = meteor.x - meteor.vx * meteor.length / Math.max(Math.abs(meteor.vx), 0.01);
-    const tailY = meteor.y - meteor.vy * meteor.length / Math.max(Math.abs(meteor.vy), 0.01);
-
-    const gradient = ctx.createLinearGradient(
-        tailX, tailY,
-        meteor.x, meteor.y
-    );
-
-    gradient.addColorStop(0, "rgba(167, 139, 250, 0)");
-    gradient.addColorStop(0.55, "rgba(167, 139, 250, 0.22)");
-    gradient.addColorStop(0.85, "rgba(196, 181, 253, 0.78)");
-    gradient.addColorStop(1, "rgba(255, 255, 255, 1)");
-
-    ctx.save();
-    ctx.globalAlpha = meteor.opacity;
-    ctx.beginPath();
-    ctx.moveTo(tailX, tailY);
-    ctx.lineTo(meteor.x, meteor.y);
-    ctx.strokeStyle = gradient;
-    ctx.lineWidth = meteor.size;
-    ctx.lineCap = "round";
-
-    // Glow dibuat lebih hemat agar tidak membebani perangkat.
-    ctx.shadowBlur = isMobile ? 2 : 7;
-    ctx.shadowColor = "#a78bfa";
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(meteor.x, meteor.y, meteor.size * 1.35, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowBlur = isMobile ? 3 : 9;
-    ctx.shadowColor = "#c4b5fd";
-    ctx.fill();
-    ctx.restore();
-}
-
-function animateMeteor(timestamp) {
-    if (!isPageVisible) {
-        animationId = null;
-        return;
-    }
-
-    // Batasi FPS di ponsel untuk menjaga performa.
-    if (isMobile && timestamp - lastFrameTime < 32) {
-        animationId = requestAnimationFrame(animateMeteor);
-        return;
-    }
-
-    const delta = lastFrameTime
-        ? Math.min((timestamp - lastFrameTime) / 16.67, 2)
-        : 1;
-
-    lastFrameTime = timestamp;
-    ctx.clearRect(0, 0, width, height);
-
-    for (const meteor of meteors) {
-        drawMeteor(meteor);
-
-        meteor.x += meteor.vx * delta;
-        meteor.y += meteor.vy * delta;
-
-        const outsideRight = meteor.x > width + meteor.length + 30;
-        const outsideBottom = meteor.y > height + meteor.length + 30;
-        const outsideTop = meteor.y < -meteor.length - 50;
-        const outsideLeft = meteor.x < -meteor.length - 80;
-
-        if (
-            (meteor.direction === "lowerLeft" && (outsideRight || outsideTop)) ||
-            (meteor.direction !== "lowerLeft" && (outsideRight || outsideBottom))
-        ) {
-            resetMeteor(meteor);
-        } else if (outsideLeft && meteor.direction === "lowerLeft") {
-            resetMeteor(meteor);
+        if (initial) {
+          meteor.x += random(0, width * 0.9);
+          meteor.y += random(0, height * 0.65);
         }
-    }
+      }
 
-    animationId = requestAnimationFrame(animateMeteor);
-}
+      function resizeCanvas() {
+        const dpr = Math.min(
+          window.devicePixelRatio || 1,
+          isMobile ? 1.25 : 1.5,
+        );
 
-function startMeteor() {
-    if (!animationId && isPageVisible) {
-        lastFrameTime = 0;
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        meteors = [];
+
+        // Jumlah meteor dibatasi supaya animasi tetap ringan.
+        const mainCount = isMobile ? 9 : 28;
+        const lowerLeftCount = isMobile ? 3 : 8;
+
+        for (let i = 0; i < mainCount; i++) {
+          meteors.push(createMeteor("diagonal"));
+        }
+
+        for (let i = 0; i < lowerLeftCount; i++) {
+          meteors.push(createMeteor("lowerLeft"));
+        }
+      }
+
+      function drawMeteor(meteor) {
+        const tailX =
+          meteor.x -
+          (meteor.vx * meteor.length) / Math.max(Math.abs(meteor.vx), 0.01);
+        const tailY =
+          meteor.y -
+          (meteor.vy * meteor.length) / Math.max(Math.abs(meteor.vy), 0.01);
+
+        const gradient = ctx.createLinearGradient(
+          tailX,
+          tailY,
+          meteor.x,
+          meteor.y,
+        );
+
+        gradient.addColorStop(0, "rgba(167, 139, 250, 0)");
+        gradient.addColorStop(0.55, "rgba(167, 139, 250, 0.22)");
+        gradient.addColorStop(0.85, "rgba(196, 181, 253, 0.78)");
+        gradient.addColorStop(1, "rgba(255, 255, 255, 1)");
+
+        ctx.save();
+        ctx.globalAlpha = meteor.opacity;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(meteor.x, meteor.y);
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = meteor.size;
+        ctx.lineCap = "round";
+
+        // Glow dibuat lebih hemat agar tidak membebani perangkat.
+        ctx.shadowBlur = isMobile ? 2 : 7;
+        ctx.shadowColor = "#a78bfa";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(meteor.x, meteor.y, meteor.size * 1.35, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowBlur = isMobile ? 3 : 9;
+        ctx.shadowColor = "#c4b5fd";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateMeteor(timestamp) {
+        if (!isPageVisible) {
+          animationId = null;
+          return;
+        }
+
+        // Batasi FPS di ponsel untuk menjaga performa.
+        if (isMobile && timestamp - lastFrameTime < 32) {
+          animationId = requestAnimationFrame(animateMeteor);
+          return;
+        }
+
+        const delta = lastFrameTime
+          ? Math.min((timestamp - lastFrameTime) / 16.67, 2)
+          : 1;
+
+        lastFrameTime = timestamp;
+        ctx.clearRect(0, 0, width, height);
+
+        for (const meteor of meteors) {
+          drawMeteor(meteor);
+
+          meteor.x += meteor.vx * delta;
+          meteor.y += meteor.vy * delta;
+
+          const outsideRight = meteor.x > width + meteor.length + 30;
+          const outsideBottom = meteor.y > height + meteor.length + 30;
+          const outsideTop = meteor.y < -meteor.length - 50;
+          const outsideLeft = meteor.x < -meteor.length - 80;
+
+          if (
+            (meteor.direction === "lowerLeft" &&
+              (outsideRight || outsideTop)) ||
+            (meteor.direction !== "lowerLeft" &&
+              (outsideRight || outsideBottom))
+          ) {
+            resetMeteor(meteor);
+          } else if (outsideLeft && meteor.direction === "lowerLeft") {
+            resetMeteor(meteor);
+          }
+        }
+
         animationId = requestAnimationFrame(animateMeteor);
-    }
-}
+      }
 
-function stopMeteor() {
-    if (animationId) {
-        cancelAnimationFrame(animationId);
-        animationId = null;
-    }
-}
+      function startMeteor() {
+        if (!animationId && isPageVisible) {
+          lastFrameTime = 0;
+          animationId = requestAnimationFrame(animateMeteor);
+        }
+      }
 
-// Hentikan animasi saat tab tidak terlihat agar tidak memakai resource sia-sia.
-document.addEventListener("visibilitychange", () => {
-    isPageVisible = !document.hidden;
+      function stopMeteor() {
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      }
 
-    if (isPageVisible) {
-        startMeteor();
-    } else {
-        stopMeteor();
-    }
-});
+      // Hentikan animasi saat tab tidak terlihat agar tidak memakai resource sia-sia.
+      document.addEventListener("visibilitychange", () => {
+        isPageVisible = !document.hidden;
 
-resizeCanvas();
-startMeteor();
+        if (isPageVisible) {
+          startMeteor();
+        } else {
+          stopMeteor();
+        }
+      });
 
-window.addEventListener("resize", () => {
-    stopMeteor();
-    resizeCanvas();
-    startMeteor();
-}, { passive: true });
+      resizeCanvas();
+      startMeteor();
 
+      window.addEventListener(
+        "resize",
+        () => {
+          stopMeteor();
+          resizeCanvas();
+          startMeteor();
+        },
+        { passive: true },
+      );
     </script>
-
-</body>
+  </body>
 </html>
