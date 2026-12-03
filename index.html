@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -691,6 +690,7 @@
     height: 100%;
     pointer-events: none;
     z-index: 2;
+    opacity: 0.78;
 }
 
 /* Foto harus berada di atas meteor */
@@ -1131,16 +1131,16 @@ header {
                     <div class="social-links">
 
                         <!-- GANTI: Link media sosial -->
-                        <a href="https://github.com/"
+                        <a href="https://github.com/hafidhrosyid969-ctrl"
                            target="_blank"
                            rel="noopener noreferrer">
                             GitHub ↗
                         </a>
 
-                        <a href="https://linkedin.com/"
+                        <a href="https://wa.link/16cr32"
                            target="_blank"
                            rel="noopener noreferrer">
-                            LinkedIn ↗
+                            Whatsapp ↗
                         </a>
 
                         <a href="https://instagram.com/"
@@ -1226,120 +1226,225 @@ header {
             new Date().getFullYear();
 
 // PURPLE METEOR SHOWER
-const canvas = document.getElementById("rainCanvas");
-const ctx = canvas.getContext("2d");
 
-let width, height;
+// PURPLE METEOR SHOWER
+
+// PURPLE METEOR SHOWER
+const canvas = document.getElementById("rainCanvas");
+const ctx = canvas.getContext("2d", { alpha: true });
+
+const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+let width = 0;
+let height = 0;
 let meteors = [];
+let animationId = null;
+let lastFrameTime = 0;
+let scrollTimer = null;
+let isPageVisible = !document.hidden;
+
+const random = (min, max) => Math.random() * (max - min) + min;
+
+function createMeteor(direction = "diagonal", randomPosition = true) {
+    const fromLowerLeft = direction === "lowerLeft";
+
+    const speed = isMobile ? random(1.0, 1.8) : random(1.5, 3.0);
+    const angle = fromLowerLeft
+        ? random(-0.78, -0.58)
+        : random(0.62, 0.82);
+
+    const meteor = {
+        direction,
+        x: 0,
+        y: 0,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        length: isMobile ? random(28, 48) : random(55, 95),
+        size: isMobile ? random(0.65, 1.05) : random(0.8, 1.35),
+        opacity: random(0.35, 0.75),
+        twinkle: random(0.75, 1.15)
+    };
+
+    if (randomPosition) {
+        if (fromLowerLeft) {
+            // Jalur khusus dari kiri bawah menuju kanan atas.
+            meteor.x = random(-width * 0.15, width * 0.28);
+            meteor.y = random(height * 0.68, height + 40);
+        } else {
+            // Sebaran utama dari kiri atas ke kanan bawah.
+            meteor.x = random(-40, width + 40);
+            meteor.y = random(-height * 0.25, height * 0.8);
+        }
+    } else {
+        resetMeteor(meteor, true);
+    }
+
+    return meteor;
+}
+
+function resetMeteor(meteor, initial = false) {
+    if (meteor.direction === "lowerLeft") {
+        meteor.x = random(-width * 0.35, -30);
+        meteor.y = random(height * 0.68, height + 60);
+    } else {
+        // Muncul kembali dari sisi atas atau kiri agar gerakannya alami.
+        if (Math.random() < 0.55) {
+            meteor.x = random(-width * 0.15, width * 0.9);
+            meteor.y = random(-height * 0.35, -30);
+        } else {
+            meteor.x = random(-width * 0.35, -30);
+            meteor.y = random(-height * 0.1, height * 0.65);
+        }
+    }
+
+    if (initial) {
+        meteor.x += random(0, width * 0.9);
+        meteor.y += random(0, height * 0.65);
+    }
+}
 
 function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
 
     width = window.innerWidth;
     height = window.innerHeight;
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     meteors = [];
 
-    // Meteor tersebar di seluruh area
-    for (let i = 0; i < 65; i++) {
-        meteors.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            length: Math.random() * 110 + 70,
-            speed: Math.random() * 3 + 2,
-            opacity: Math.random() * 0.5 + 0.3,
-            size: Math.random() * 1.2 + 0.7
-        });
+    // Jumlah meteor dibatasi supaya animasi tetap ringan.
+    const mainCount = isMobile ? 9 : 28;
+    const lowerLeftCount = isMobile ? 3 : 8;
+
+    for (let i = 0; i < mainCount; i++) {
+        meteors.push(createMeteor("diagonal"));
+    }
+
+    for (let i = 0; i < lowerLeftCount; i++) {
+        meteors.push(createMeteor("lowerLeft"));
     }
 }
 
-function animateMeteor() {
+function drawMeteor(meteor) {
+    const tailX = meteor.x - meteor.vx * meteor.length / Math.max(Math.abs(meteor.vx), 0.01);
+    const tailY = meteor.y - meteor.vy * meteor.length / Math.max(Math.abs(meteor.vy), 0.01);
+
+    const gradient = ctx.createLinearGradient(
+        tailX, tailY,
+        meteor.x, meteor.y
+    );
+
+    gradient.addColorStop(0, "rgba(167, 139, 250, 0)");
+    gradient.addColorStop(0.55, "rgba(167, 139, 250, 0.22)");
+    gradient.addColorStop(0.85, "rgba(196, 181, 253, 0.78)");
+    gradient.addColorStop(1, "rgba(255, 255, 255, 1)");
+
+    ctx.save();
+    ctx.globalAlpha = meteor.opacity;
+    ctx.beginPath();
+    ctx.moveTo(tailX, tailY);
+    ctx.lineTo(meteor.x, meteor.y);
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = meteor.size;
+    ctx.lineCap = "round";
+
+    // Glow dibuat lebih hemat agar tidak membebani perangkat.
+    ctx.shadowBlur = isMobile ? 2 : 7;
+    ctx.shadowColor = "#a78bfa";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(meteor.x, meteor.y, meteor.size * 1.35, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowBlur = isMobile ? 3 : 9;
+    ctx.shadowColor = "#c4b5fd";
+    ctx.fill();
+    ctx.restore();
+}
+
+function animateMeteor(timestamp) {
+    if (!isPageVisible) {
+        animationId = null;
+        return;
+    }
+
+    // Batasi FPS di ponsel untuk menjaga performa.
+    if (isMobile && timestamp - lastFrameTime < 32) {
+        animationId = requestAnimationFrame(animateMeteor);
+        return;
+    }
+
+    const delta = lastFrameTime
+        ? Math.min((timestamp - lastFrameTime) / 16.67, 2)
+        : 1;
+
+    lastFrameTime = timestamp;
     ctx.clearRect(0, 0, width, height);
 
-    meteors.forEach(meteor => {
-        const dx = meteor.speed * 0.65;
-        const dy = meteor.speed;
+    for (const meteor of meteors) {
+        drawMeteor(meteor);
 
-        // Ekor memanjang ke kiri atas
-        const tailX = meteor.x - dx * meteor.length / meteor.speed;
-        const tailY = meteor.y - dy * meteor.length / meteor.speed;
+        meteor.x += meteor.vx * delta;
+        meteor.y += meteor.vy * delta;
 
-        const gradient = ctx.createLinearGradient(
-            tailX, tailY,
-            meteor.x, meteor.y
-        );
+        const outsideRight = meteor.x > width + meteor.length + 30;
+        const outsideBottom = meteor.y > height + meteor.length + 30;
+        const outsideTop = meteor.y < -meteor.length - 50;
+        const outsideLeft = meteor.x < -meteor.length - 80;
 
-        gradient.addColorStop(0, "rgba(167,139,250,0)");
-        gradient.addColorStop(0.45, "rgba(167,139,250,0.25)");
-        gradient.addColorStop(0.8, "rgba(196,181,253,0.75)");
-        gradient.addColorStop(1, "rgba(255,255,255,1)");
-
-        // Ekor meteor
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(meteor.x, meteor.y);
-
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = meteor.size;
-        ctx.lineCap = "round";
-        ctx.globalAlpha = meteor.opacity;
-
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = "#a78bfa";
-        ctx.stroke();
-
-        // Kepala meteor
-        ctx.beginPath();
-        ctx.arc(
-            meteor.x,
-            meteor.y,
-            meteor.size * 1.5,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fillStyle = "#ffffff";
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = "#c4b5fd";
-        ctx.fill();
-
-        ctx.globalAlpha = 1;
-        ctx.shadowBlur = 0;
-
-        // Semua bergerak kiri atas ke kanan bawah
-        meteor.x += dx;
-        meteor.y += dy;
-
-        // Reset ketika keluar layar
-        if (meteor.x > width + 150 || meteor.y > height + 150) {
-            meteor.x = Math.random() * width - 150;
-            meteor.y = -Math.random() * 200 - 50;
+        if (
+            (meteor.direction === "lowerLeft" && (outsideRight || outsideTop)) ||
+            (meteor.direction !== "lowerLeft" && (outsideRight || outsideBottom))
+        ) {
+            resetMeteor(meteor);
+        } else if (outsideLeft && meteor.direction === "lowerLeft") {
+            resetMeteor(meteor);
         }
-    });
+    }
 
-    requestAnimationFrame(animateMeteor);
+    animationId = requestAnimationFrame(animateMeteor);
 }
+
+function startMeteor() {
+    if (!animationId && isPageVisible) {
+        lastFrameTime = 0;
+        animationId = requestAnimationFrame(animateMeteor);
+    }
+}
+
+function stopMeteor() {
+    if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+}
+
+// Hentikan animasi saat tab tidak terlihat agar tidak memakai resource sia-sia.
+document.addEventListener("visibilitychange", () => {
+    isPageVisible = !document.hidden;
+
+    if (isPageVisible) {
+        startMeteor();
+    } else {
+        stopMeteor();
+    }
+});
 
 resizeCanvas();
-// Tambahan meteor khusus area kiri bawah
-for (let i = 0; i < 20; i++) {
-  meteors.push({
-    x: Math.random() * (width * 0.45),
-    y: height * 0.55 + Math.random() * (height * 0.4),
-    length: Math.random() * 110 + 70,
-    speed: Math.random() * 3 + 2,
-    opacity: Math.random() * 0.5 + 0.3,
-    size: Math.random() * 1.2 + 0.7
-  });
-}
-animateMeteor();
+startMeteor();
 
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", () => {
+    stopMeteor();
+    resizeCanvas();
+    startMeteor();
+}, { passive: true });
+
     </script>
 
 </body>
